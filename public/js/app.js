@@ -997,12 +997,46 @@ function openAboutModal(key) {
 }
 
 function closeAboutModal() {
-  document.getElementById('about-modal-overlay').classList.remove('open');
+  const overlay = document.getElementById('about-modal-overlay');
+  if (!overlay) return; // only the About page has this popup
+  overlay.classList.remove('open');
   document.body.style.overflow = '';
 }
 
+// ── PAGE: Homepage (index.html) — "Inquire Now" contact popup ────────────────
+const INQUIRE_EMAIL = 'anthony@zackrealestate.com';
+let inquireReturnFocus = null; // the button that opened the popup
+
+function openInquireModal(category) {
+  const overlay = document.getElementById('inquire-modal-overlay');
+  if (!overlay) return;
+
+  document.getElementById('inquire-modal-subtitle').textContent = category || '';
+
+  // Pre-fill the email subject with the category the visitor clicked
+  const subject = category ? `Inquiry: ${category}` : 'Property inquiry';
+  document.getElementById('inquire-email').href =
+    `mailto:${INQUIRE_EMAIL}?subject=${encodeURIComponent(subject)}`;
+
+  inquireReturnFocus = document.activeElement;
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  overlay.querySelector('.about-modal-close').focus();
+}
+
+function closeInquireModal() {
+  const overlay = document.getElementById('inquire-modal-overlay');
+  if (!overlay || !overlay.classList.contains('open')) return;
+  overlay.classList.remove('open');
+  document.body.style.overflow = '';
+  inquireReturnFocus?.focus();
+}
+
+// Escape closes whichever popup is open
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closeAboutModal();
+  if (e.key !== 'Escape') return;
+  closeAboutModal();
+  closeInquireModal();
 });
 
 // ── Page Initialization ───────────────────────────────────────────────────────
