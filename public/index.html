@@ -19,7 +19,6 @@
         <li><a href="listings.html">LISTINGS</a></li>
         <li><a href="about.html">ABOUT US</a></li>
         <li><a href="contact.html">CONTACT US</a></li>
-        <li><a href="admin.html" class="nav-admin"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>ADMIN</a></li>
       </ul>
     </div>
   </nav>
@@ -27,6 +26,7 @@
   <!-- Hero Section -->
   <section class="hero">
     <div class="hero-content">
+      <img src="images/logo.png" alt="Zack Real Estate — Where Land Becomes Legacy" class="hero-logo-img" width="270" height="181">
       <h1 class="hero-title">REAL ESTATE<br>EXCELLENCE</h1>
       <div class="hero-divider"></div>
       <p class="hero-sub">Find the Right Property. Make the Right Move.</p>
@@ -47,7 +47,7 @@
           <img src="images/land-lot.jpg" alt="Land &amp; Lot">
         </a>
         <p class="cat-desc">Vacant Land, Development Lots, Commercial Land, Residential Lots.</p>
-        <a href="listings.html?category=vacant-land" class="cat-view-link"><span class="cat-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h12M13 7l5 5-5 5"/></svg></span><span>VIEW PROPERTIES</span></a>
+        <button type="button" class="cat-view-link" onclick="openInquireModal('Land &amp; Lot')"><span class="cat-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h12M13 7l5 5-5 5"/></svg></span><span>Contact Us</span></button>
       </div>
 
       <div class="category-column">
@@ -56,7 +56,7 @@
           <img src="images/construction-development.jpg" alt="Construction &amp; Development">
         </a>
         <p class="cat-desc">Turnkey Construction, Development Services, Build-to-Suit Solutions.</p>
-        <a href="listings.html?category=construction-design" class="cat-view-link"><span class="cat-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h12M13 7l5 5-5 5"/></svg></span><span>VIEW PROPERTIES</span></a>
+        <button type="button" class="cat-view-link" onclick="openInquireModal('Construction &amp; Development')"><span class="cat-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h12M13 7l5 5-5 5"/></svg></span><span>Contact Us</span></button>
       </div>
 
       <div class="category-column">
@@ -65,7 +65,7 @@
           <img src="images/commercial-properties.jpg" alt="Commercial Properties">
         </a>
         <p class="cat-desc">Office Spaces, Retail Spaces, Restaurant Spaces, Industrial Properties.</p>
-        <a href="listings.html?category=commercial-investment" class="cat-view-link"><span class="cat-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h12M13 7l5 5-5 5"/></svg></span><span>VIEW PROPERTIES</span></a>
+        <button type="button" class="cat-view-link" onclick="openInquireModal('Commercial Properties')"><span class="cat-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h12M13 7l5 5-5 5"/></svg></span><span>Contact Us</span></button>
       </div>
 
       <div class="category-column">
@@ -74,7 +74,7 @@
           <img src="images/investment-properties.jpg" alt="Investment Properties">
         </a>
         <p class="cat-desc">Multifamily Properties, Rental Properties, Portfolio Opportunities.</p>
-        <a href="listings.html?category=income-properties" class="cat-view-link"><span class="cat-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h12M13 7l5 5-5 5"/></svg></span><span>VIEW PROPERTIES</span></a>
+        <button type="button" class="cat-view-link" onclick="openInquireModal('Investment Properties')"><span class="cat-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h12M13 7l5 5-5 5"/></svg></span><span>Contact Us</span></button>
       </div>
 
     </div>
@@ -123,7 +123,31 @@
     <p>— WHERE LAND BECOMES LEGACY —</p>
     <div class="footer-line"></div>
     <p class="footer-copyright">© 2026 Zack Real Estate Inc. All rights reserved.</p>
+    <div class="footer-admin-row"><a href="admin.html" class="footer-admin"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Admin</a></div>
   </footer>
+
+  <!-- "Contact Us" contact popup (opened by the Contact Us buttons above) -->
+  <div class="about-modal-overlay" id="inquire-modal-overlay" onclick="if(event.target===this) closeInquireModal()">
+    <div class="about-modal inquire-modal" role="dialog" aria-modal="true" aria-labelledby="inquire-modal-title">
+      <div class="about-modal-header">
+        <button type="button" class="about-modal-close" onclick="closeInquireModal()" aria-label="Close">✕</button>
+        <h3 id="inquire-modal-title">Contact Us</h3>
+        <p id="inquire-modal-subtitle"></p>
+      </div>
+      <div class="about-modal-content">
+        <p class="inquire-intro">For property details and availability, please contact:</p>
+        <p class="inquire-name">Ajith Anthony</p>
+        <a class="inquire-row" href="tel:+19088007777">
+          <span class="inquire-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+          <span><span class="inquire-label">Phone</span>908-800-7777</span>
+        </a>
+        <a class="inquire-row" id="inquire-email" href="mailto:anthony@zackrealestate.com">
+          <span class="inquire-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span>
+          <span><span class="inquire-label">Email</span>anthony@<wbr>zackrealestate.com</span>
+        </a>
+      </div>
+    </div>
+  </div>
 
   <script src="js/app.js"></script>
 </body>
